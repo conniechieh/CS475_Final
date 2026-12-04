@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How AI Usage Purpose & Study Habits Shape Exam Scores</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <p class="eyebrow">CS 475 · Interactive Data Visualization</p>
+      <h1>Does AI boost exam scores, or does <em>how</em> you use it matter?</h1>
+      <p class="subtitle">
+        Comparing <strong>Final Exam Scores</strong> across study hours and AI usage purposes
+        (<span id="record-count">loading dataset…</span>). Drag across any panel to inspect that group’s habits on the right.
+      </p>
+    </header>
+
+    <section class="controls" aria-label="Visualization controls">
+      <div class="control-group" role="group" aria-label="Y-axis metric">
+        <span class="control-label">Y-Axis Metric</span>
+        <div class="segmented">
+          <button type="button" class="btn active" data-metric="raw" aria-pressed="true">
+            Final Exam Score
+          </button>
+          <button type="button" class="btn" data-metric="residual" aria-pressed="false">
+            Score vs. Previous GPA Baseline
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group" role="group" aria-label="Habit subgroup filter">
+        <span class="control-label">Highlight Subgroup</span>
+        <div class="pills">
+          <button type="button" class="btn active" data-filter="all" aria-pressed="true">All Students</button>
+          <button type="button" class="btn" data-filter="highSleep" aria-pressed="false">Well-Rested (&ge; 7h sleep)</button>
+          <button type="button" class="btn" data-filter="lowSleep" aria-pressed="false">Sleep-Deprived (&lt; 6h)</button>
+          <button type="button" class="btn" data-filter="highAttend" aria-pressed="false">High Attendance (&ge; 85%)</button>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button type="button" id="reset-btn" class="btn btn-ghost">Reset Brush &amp; Filter</button>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner" hidden></div>
+
+    <main class="dashboard">
+      <section class="panel panel-main" aria-labelledby="multiples-heading">
+        <div class="panel-header">
+          <h2 id="multiples-heading">Study Hours vs. Exam Performance by AI Usage Purpose</h2>
+          <p class="panel-note" id="multiples-note">
+            Solid line = group trend (OLS); dashed line = overall cohort mean. Drag inside any panel to brush.
+          </p>
+        </div>
+        <div id="small-multiples" class="multiples-grid"></div>
+      </section>
+
+      <aside class="panel panel-side" aria-labelledby="profile-heading">
+        <div class="panel-header">
+          <h2 id="profile-heading">Linked Habit Profile</h2>
+          <p class="panel-note" id="selection-summary">
+            Showing full cohort. Brush a panel or choose a filter to compare subgroups.
+          </p>
+        </div>
+        <div class="profile-legend" aria-hidden="true">
+          <span><i class="swatch swatch-cohort"></i> Full cohort (median &amp; IQR)</span>
+          <span><i class="swatch swatch-active"></i> Active selection</span>
+        </div>
+        <div id="habit-profile"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p id="data-provenance">
+        Source: Synthetic dataset “Student Study Habits &amp; AI Impact on Grades” (Atef, 2026, Kaggle).
+        Relationships are simulated and should not be interpreted as causal evidence of real-world student behavior.
+      </p>
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
